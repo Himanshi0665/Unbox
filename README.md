@@ -1,20 +1,20 @@
 # Unbox
 
-**An AI email assistant that connects to Gmail, summarises your emails and shows which ones need action.**
+**An AI email assistant that connects to Gmail, sorts your emails and shows which ones need action.**
 
 **Built with:** Next.js 15, TypeScript, Tailwind CSS, PostgreSQL (Neon), Prisma, Clerk, Gmail API and Gemini.
 
 <!-- Add a screenshot here -->
 
-> **Status:** Work in progress. Gmail sync, the inbox, AI summaries and the dashboard are built. See the [roadmap](#roadmap) for what comes next.
+> **Status:** Work in progress. Gmail sync, the inbox, AI sorting and the dashboard are built. See the [roadmap](#roadmap) for what comes next.
 
 ## Features
 
 - **Gmail sync.** Connects with Google OAuth and imports emails from the Primary category in batches.
-- **AI email analysis.** Gemini writes a short summary, picks a category and priority, and finds the action needed, if any.
-- **Dashboard.** Shows focus items, inbox insights and a daily AI brief based on the last 48 hours of email.
-- **Smart search.** Searches subjects, senders, email previews and AI summaries, with unread and starred filters.
-- **Fallbacks.** If the AI analysis fails, the app shows a simple summary made from the email text.
+- **AI sorting.** Gemini gives each email a category and priority, such as interview, online assessment or recruiter.
+- **Action detection.** Finds what an email asks you to do, such as "Complete Assessment" or "Schedule Interview".
+- **Dashboard.** Shows focus items and inbox insights in one place.
+- **Inbox search.** Searches subjects, senders and email previews, with unread and starred filters.
 
 ## How it works
 
@@ -24,7 +24,7 @@ flowchart TD
   B --> C[(PostgreSQL)]
   C --> D[Clean the email text]
   D --> E[Gemini returns JSON]
-  E --> F[Summary, category, priority, action]
+  E --> F[Category, priority, action needed]
   F --> C
   C --> G[Inbox, search and dashboard]
 ```
@@ -88,9 +88,9 @@ scripts/      Helper scripts for local development
 
 ## Privacy and limitations
 
-- Email content is stored in your database and sent to the Gemini API for analysis.
-- Disconnecting Gmail deletes the stored emails and tokens. AI summaries are not deleted yet.
-- Each AI scan handles up to 50 emails.
+- Email content is stored in your database and sent to the Gemini API for sorting.
+- Disconnecting Gmail deletes the stored emails and tokens. AI results are not deleted yet.
+- Each AI scan handles up to 50 emails, and Gemini rate limits can slow it down.
 - There are no automated tests yet.
 
 ## Roadmap
@@ -99,8 +99,7 @@ scripts/      Helper scripts for local development
 - [ ] Tasks page and Action Center
 - [ ] Calendar and timeline
 - [ ] Notifications
-- [ ] Chat with your inbox
-- [ ] Delete AI summaries on disconnect
+- [ ] Delete AI results on disconnect
 - [ ] Automated tests
 
 ## Author
